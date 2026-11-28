@@ -2,16 +2,18 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/kilninit-mark.png";
-
-const navLinks = [
-  { to: "/", label: "Gallery" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-];
+import LanguageToggle from "@/components/LanguageToggle";
+import { useT } from "@/i18n";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const t = useT();
+  const navLinks = [
+    { to: "/", label: t.nav.gallery },
+    { to: "/about", label: t.nav.about },
+    { to: "/contact", label: t.nav.contact },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -22,7 +24,8 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex gap-8">
+        <div className="hidden md:flex items-center gap-8">
+        <nav className="flex gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.to}
@@ -37,12 +40,14 @@ const Navbar = () => {
             </Link>
           ))}
         </nav>
+        <LanguageToggle />
+        </div>
 
         {/* Mobile toggle */}
         <button
           className="md:hidden p-2 text-foreground"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label={t.nav.toggleMenu}
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -65,6 +70,7 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
+          <LanguageToggle className="-ml-2 pt-1" />
         </nav>
       )}
     </header>

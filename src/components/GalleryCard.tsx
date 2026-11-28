@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Piece } from "@/data/pieces";
 import { Badge } from "@/components/ui/badge";
+import { useT } from "@/i18n";
 
 interface GalleryCardProps {
   piece: Piece;
@@ -14,7 +15,9 @@ const purposeColor: Record<string, string> = {
   Lighting: "bg-muted text-muted-foreground",
 };
 
-const GalleryCard = ({ piece, index }: GalleryCardProps) => (
+const GalleryCard = ({ piece }: GalleryCardProps) => {
+  const t = useT();
+  return (
   <Link
     to={`/piece/${piece.id}`}
     className="group block overflow-hidden rounded-lg"
@@ -31,14 +34,15 @@ const GalleryCard = ({ piece, index }: GalleryCardProps) => (
       <h3  className="text-lg text-foreground">{piece.name}</h3>
       <div className="flex flex-wrap gap-1.5">
         <Badge variant="outline" className="text-xs font-normal">
-          {piece.techniques[0]}
+          {t.techniques[piece.techniques[0]]}
         </Badge>
         <Badge className={`text-xs font-normal border-0 ${purposeColor[piece.purpose]}`}>
-          {piece.purpose}
+          {t.purposes[piece.purpose]}
         </Badge>
       </div>
     </div>
   </Link>
-);
+  );
+};
 
 export default GalleryCard;

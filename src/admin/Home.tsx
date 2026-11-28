@@ -42,7 +42,7 @@ export default function Home({ items, sales, markets, marketItems }: AdminData) 
             {next ? (days === 0 ? <>Event day: <strong className="text-foreground">{next.name}</strong></> : <>{days} {days === 1 ? "day" : "days"} to <strong className="text-foreground">{next.name}</strong></>) : "No events coming up"}
           </p>
         </div>
-        <button onClick={() => supabase!.auth.signOut()} className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted md:hidden" aria-label="Sign out">
+        <button onClick={() => supabase!.auth.signOut()} className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted desk:hidden" aria-label="Sign out">
           <LogOut className="size-5" />
         </button>
       </header>

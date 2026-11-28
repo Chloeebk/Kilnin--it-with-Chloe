@@ -14,6 +14,11 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // A computer with a mouse or trackpad, wide enough for the admin sidebar.
+        // Tablets (touch screens) of any size get the phone layout with the slide-out menu.
+        desk: { raw: "(min-width: 768px) and (hover: hover) and (pointer: fine)" },
+      },
       fontFamily: {
         display: ["Playfair Display", "Georgia", "serif"],
         sans: ["Hanken Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],

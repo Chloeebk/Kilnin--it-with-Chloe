@@ -13,10 +13,12 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
+import { LanguageProvider } from "@/i18n";
 
 const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 const PublicLayout = () => (
+  <LanguageProvider>
   <div className="flex min-h-screen flex-col">
     <Navbar />
     <div className="flex-1">
@@ -24,6 +26,7 @@ const PublicLayout = () => (
     </div>
     <Footer />
   </div>
+  </LanguageProvider>
 );
 
 const queryClient = new QueryClient();

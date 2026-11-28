@@ -108,7 +108,7 @@ const tabs: TabDef[] = [
   { to: "/admin/leads", label: "Leads", icon: Sprout, also: ["/admin/guide"] },
 ];
 
-/** The menu: the same list on the desktop sidebar and in the phone's slide-out menu. */
+/** The menu: the same list on the desktop sidebar and in the phone and tablet slide-out menu. */
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const { pathname } = useLocation();
   return (
@@ -120,15 +120,15 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             to={t.to}
             end={t.end}
             onClick={onNavigate}
-            className={({ isActive: exact }) => cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-base font-medium md:min-h-9 md:text-sm", exact || t.also?.some((p) => pathname.startsWith(p)) ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")}
+            className={({ isActive: exact }) => cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-base font-medium desk:min-h-9 desk:text-sm", exact || t.also?.some((p) => pathname.startsWith(p)) ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")}
           >
-            <t.icon className="size-5 md:size-4" />
+            <t.icon className="size-5 desk:size-4" />
             {t.label}
           </NavLink>
         ))}
       </nav>
-      <button onClick={() => supabase!.auth.signOut()} className="mt-auto flex min-h-11 items-center gap-3 rounded-lg px-3 text-base text-muted-foreground hover:bg-muted/60 hover:text-foreground md:min-h-9 md:text-sm">
-        <LogOut className="size-5 md:size-4" /> Sign out
+      <button onClick={() => supabase!.auth.signOut()} className="mt-auto flex min-h-11 items-center gap-3 rounded-lg px-3 text-base text-muted-foreground hover:bg-muted/60 hover:text-foreground desk:min-h-9 desk:text-sm">
+        <LogOut className="size-5 desk:size-4" /> Sign out
       </button>
     </>
   );
@@ -144,15 +144,15 @@ export function Shell() {
   const current = [...tabs].sort((a, b) => b.to.length - a.to.length).find((t) => (t.end ? pathname === t.to : pathname.startsWith(t.to) || t.also?.some((p) => pathname.startsWith(p))));
 
   return (
-    <div className="min-h-dvh bg-background text-foreground md:grid md:grid-cols-[15rem_1fr]">
+    <div className="min-h-dvh bg-background text-foreground desk:grid desk:grid-cols-[15rem_1fr]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r bg-card/60 px-3 py-6 md:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r bg-card/60 px-3 py-6 desk:flex">
         <p className="flex items-center gap-2 px-3 pb-6 font-display text-xl font-semibold"><img src={logo} alt="" className="size-8" />Kilnin' it</p>
         <NavList />
       </aside>
 
-      {/* Phone top bar with the menu button */}
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-card/95 px-2 backdrop-blur md:hidden">
+      {/* Phone and tablet top bar with the menu button */}
+      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-card/95 px-2 backdrop-blur desk:hidden">
         <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" className="grid size-11 place-items-center rounded-lg hover:bg-muted">
           <Menu className="size-6" />
         </button>

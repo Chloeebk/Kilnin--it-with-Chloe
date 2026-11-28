@@ -15,7 +15,7 @@ Run lint, test and build before committing; CI runs the same on every push and P
 
 ## Two halves
 
-1. **Public portfolio** (`src/pages`, `src/components`, `src/data/pieces.ts`). Content is code: to add a piece, add an entry to `pieces` in `src/data/pieces.ts` with its images imported from `src/assets/`. Story is an array of paragraphs; steps have title, description and optional note.
+1. **Public portfolio** (`src/pages`, `src/components`, `src/data/pieces.ts`). Content is code: to add a piece, add an entry to `pieces` in `src/data/pieces.ts` with its images imported from `src/assets/`. Story is an array of paragraphs; steps have title, description and optional note. Add its Spanish and Catalan text under the same id in `src/data/pieces.es.ts` and `pieces.ca.ts` (a test checks they match). Site wording lives in `src/i18n/ui.ts` (English, neutral Spanish that works in Spain and Latin America, Catalan); pages read it with `useT()` and pieces with `usePieces()`. The admin stays English.
 2. **Inventory admin** (`/admin`, `src/admin`). Mobile-first shop manager for one maker. Backed by Supabase.
    - All reads/writes go through hooks in `src/admin/data.ts` (React Query). Pages get everything via `useAdminData()` as props (`AdminData`).
    - Forms are bottom sheets in `src/admin/sheets.tsx`.
