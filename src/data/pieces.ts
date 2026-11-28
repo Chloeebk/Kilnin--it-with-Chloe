@@ -23,6 +23,21 @@ import afternoonCoffeeLineup from "@/assets/piece-afternoon-coffee-IMG_4332.jpg"
 import geometricTrio from "@/assets/piece-geometric-trio.jpg";
 import geometricRed from "@/assets/piece-geometric-IMG_0893.jpg";
 import geometricNatural from "@/assets/piece-geometric-natural-red.jpg";
+import sapMugsPair from "@/assets/piece-sap-mugs-pair.jpg";
+import sapMugsDrips from "@/assets/piece-sap-mugs-drips.jpg";
+import sapMugsInside from "@/assets/piece-sap-mugs-inside.jpg";
+import sapMugsHandles from "@/assets/piece-sap-mugs-handles.jpg";
+import sapMugsBisque from "@/assets/piece-sap-mugs-bisque.jpg";
+import sapMugsGlazing from "@/assets/piece-sap-mugs-glazing.jpg";
+import cobaltHero from "@/assets/piece-cobalt-hero.jpg";
+import cobaltLogs from "@/assets/piece-cobalt-logs.jpg";
+import cobaltInside from "@/assets/piece-cobalt-inside.jpg";
+import cobaltWheel from "@/assets/piece-cobalt-wheel.jpg";
+import cloudCupsPair from "@/assets/piece-cloud-cups-pair.jpg";
+import cloudCupsStraw from "@/assets/piece-cloud-cups-straw.jpg";
+import cloudCupsTop from "@/assets/piece-cloud-cups-top.jpg";
+import cloudCupsRim from "@/assets/piece-cloud-cups-rim.jpg";
+import cloudCupsCat from "@/assets/piece-cloud-cups-cat.jpg";
 
 export type Purpose = "Functional" | "Decorative" | "Sculptural" | "Lighting";
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
@@ -42,6 +57,9 @@ export interface Piece {
   materials: string[];
   steps: { title: string; description: string; note?: string }[];
 }
+
+/** The words of a piece: translated in pieces.es.ts and pieces.ca.ts (same ids, same number of steps). */
+export type PieceText = Pick<Piece, "name" | "estimatedTime" | "story" | "materials" | "steps">;
 
 export const pieces: Piece[] = [
   {
@@ -321,6 +339,99 @@ export const pieces: Piece[] = [
       { title: "Colour with terracotta slip", description: "While still leather-hard, brush the deep red slip over the bowls you want to colour. Two or three thin coats give a rich, dye-like depth without hiding the clay. Leave the natural and grit-clay pieces bare.", note: "On the red piece, let the slip pool slightly along the facets. It deepens the colour where the light catches the angles." },
       { title: "Dry slowly and bisque fire", description: "Dry the bowls under loose plastic for several days so the handles and bodies shrink together without cracking. Once bone dry, bisque fire to cone 06." },
       { title: "Optional interior glaze", description: "For a sealed interior (useful if you ever drink from them), brush a thin coat of clear or satin glaze inside only. Keep the outside raw so the terracotta and slip stay matte and earthy. Glaze fire to the temperature recommended for your clay.", note: "The unglazed outside is what keeps that ancient, stone-carved feel. The grit-clay handles look best left matte." }
+    ]
+  },
+  {
+    id: "sap-mugs",
+    name: "Sap Mugs",
+    techniques: ["Wheel-thrown"],
+    purpose: "Functional",
+    estimatedTime: "3–4 hours (plus drying and firing)",
+    images: [sapMugsPair, sapMugsDrips, sapMugsInside],
+    processImages: [sapMugsHandles, sapMugsBisque, sapMugsGlazing],
+    story: [
+      "These two mugs make me think of a tree on a warm day, when golden sap slowly runs down the bark. The outside is a soft, sandy tone, and a bright yellow glaze spills over the rim and drips down the sides, as if it's still moving.",
+      "They're small and round, with a full belly that sits nicely in your hands and a loop handle big enough to hook a finger through. Inside, the yellow pools into a deep, glossy colour that makes your morning coffee look like sunshine.",
+      "I made them as a pair, and they're happiest together. No two drips are the same, so each mug has its own pattern of runs."
+    ],
+    materials: [
+      "Around 700 g stoneware clay (about 350 g per mug)",
+      "Pottery wheel and trimming tools",
+      "Needle tool, scoring tool and slip for the handles",
+      "Sponge and water",
+      "A soft, sandy-toned glaze for the outside",
+      "A runny yellow glaze for the inside and the drips",
+      "Wax resist for the foot rings"
+    ],
+    steps: [
+      { title: "Throw the mug bodies", description: "Wedge about 350 g of clay per mug and centre it. Open it and pull the walls up, then gently push out from the inside to give each mug a round belly with a slightly narrower rim. Compress the rim so it's smooth to drink from." },
+      { title: "Trim the feet", description: "Once leather-hard, turn each mug upside down on the wheel and trim a neat foot ring. It's a good moment to sign the base." },
+      { title: "Pull and attach the handles", description: "Pull two handles from a thick coil and let them firm up in a U shape. Score and slip the attachment points, press each handle firmly into place and blend the joins, supporting the mug from inside.", note: "Make the loop generous. A handle you can hook a whole finger through feels much nicer to hold." },
+      { title: "Dry and bisque fire", description: "Dry the mugs slowly under loose plastic so the handles and bodies dry at the same rate. Once bone dry, bisque fire to cone 06." },
+      { title: "Glaze the outside", description: "Wax the foot rings, then dip the outside of each mug in the sandy-toned glaze and let it dry." },
+      { title: "Pour the sap", description: "Pour the yellow glaze inside, swirl it round and tip it out over the rim so it runs down the outside in drips. Let a few longer drips run further down for character.", note: "Stop the drips well above the foot. Runny glaze keeps moving in the kiln, and you don't want it fusing to the shelf." },
+      { title: "Glaze fire", description: "Glaze fire to the temperature recommended for your clay and glaze. The yellow melts and settles into those glossy, sap-like runs." }
+    ]
+  },
+  {
+    id: "cobalt",
+    name: "Cobalt",
+    techniques: ["Wheel-thrown"],
+    purpose: "Functional",
+    purposes: ["Functional", "Decorative"],
+    estimatedTime: "2–3 hours (plus drying and firing)",
+    images: [cobaltHero, cobaltLogs, cobaltInside],
+    processImages: [cobaltWheel],
+    story: [
+      "A tall, simple tumbler with one bold idea: a single band of deep cobalt blue. Everything else stays quiet, with speckled, natural clay above and the swirling lines of the clay body showing through below.",
+      "The throwing lines are left on the surface on purpose, so you can see the rings where my fingers pulled the walls up. The blue band runs right across them, glossy against the matte clay.",
+      "It works as a tumbler for water or iced coffee, or as a pot for brushes, pens or a few dried flowers."
+    ],
+    materials: [
+      "Around 400 g stoneware clay",
+      "Pottery wheel and trimming tools",
+      "Cobalt blue underglaze or glaze",
+      "A soft flat brush",
+      "Clear glaze for the inside",
+      "Sponge and water"
+    ],
+    steps: [
+      { title: "Throw a straight cylinder", description: "Wedge about 400 g of clay and centre it. Open it and pull the walls up into a tall, straight cylinder. Leave the throwing lines on the outside rather than smoothing them away." },
+      { title: "Trim the foot", description: "Once leather-hard, turn the tumbler upside down on the wheel and trim the base. A few rings carved into the bottom make a nice detail." },
+      { title: "Paint the cobalt band", description: "With the tumbler back on the wheel, spin it slowly and hold a loaded brush still against the wall to paint an even band of cobalt blue. Add two or three coats for a deep colour.", note: "Let the wheel do the work. Keep your brush hand steady and resting on something, and the band comes out straight." },
+      { title: "Dry and bisque fire", description: "Dry slowly until bone dry, then bisque fire to cone 06." },
+      { title: "Glaze the inside and fire", description: "Pour clear glaze inside so it's food-safe, then wipe the rim and the outside clean so the clay stays matte around the blue. Glaze fire to the temperature recommended for your clay and glaze." }
+    ]
+  },
+  {
+    id: "cloud-cups",
+    name: "Cloud Cups",
+    techniques: ["Wheel-thrown"],
+    purpose: "Functional",
+    estimatedTime: "3–4 hours (plus drying and firing)",
+    images: [cloudCupsPair, cloudCupsStraw, cloudCupsTop],
+    processImages: [cloudCupsRim, cloudCupsCat],
+    story: [
+      "Puffy, stacked and a little bit silly, these cups are shaped like a cloud, with soft rounded rings piled one on top of the other.",
+      "There are two of them. One is a deep midnight blue with a glossy, speckled finish, and the other is a fresh green with a bamboo straw. Both have a small hole in the rim that holds the straw in place, so it doesn't slide around while you drink.",
+      "They're perfect for iced coffee, smoothies or a cold drink in the garden. And yes, the cat approves."
+    ],
+    materials: [
+      "Around 800 g stoneware clay (about 400 g per cup)",
+      "Pottery wheel and trimming tools",
+      "A wooden rib or chopstick for shaping the rings",
+      "A small hole cutter or straw for the straw hole",
+      "Glossy glazes (deep blue and green)",
+      "Reusable bamboo straw",
+      "Sponge and water"
+    ],
+    steps: [
+      { title: "Throw a tall cylinder", description: "Wedge about 400 g of clay per cup and centre it. Open it and pull up a cylinder with fairly thick walls, about 6 mm, so there's enough clay to push out into rings." },
+      { title: "Shape the cloud rings", description: "Working from the inside with your fingers, push the wall out to make a bulge, then press in gently from the outside with a rib or chopstick to make a waist. Repeat up the cup to stack two or three soft rings.", note: "Go slowly and keep the wheel turning gently. Pushing out thins the walls, so stop before they get too delicate." },
+      { title: "Fold the rim", description: "Finish with a thick, rounded rim. On the green cup, the rim is pinched in on one side to make a little lip for the straw." },
+      { title: "Cut the straw hole", description: "At soft leather-hard, cut a small round hole through the rim, just big enough for your straw. Smooth the edges with a damp sponge." },
+      { title: "Trim, dry and bisque fire", description: "Trim a neat foot, then dry the cups slowly and evenly. Once bone dry, bisque fire to cone 06." },
+      { title: "Glaze and final fire", description: "Wax the feet, then dip each cup in a glossy glaze. The rings make the glaze break and pool, giving the blue cup its speckled highlights. Glaze fire to the temperature recommended for your clay and glaze." }
     ]
   }
 ];

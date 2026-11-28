@@ -1,19 +1,21 @@
 import { useParams, Link } from "react-router-dom";
-import { pieces } from "@/data/pieces";
+import { usePieces } from "@/data/usePieces";
+import { useT } from "@/i18n";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Clock, BarChart3 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const PieceDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const piece = pieces.find((p) => p.id === id);
+  const t = useT();
+  const piece = usePieces().find((p) => p.id === id);
 
   if (!piece) {
     return (
       <main className="container py-20 text-center">
-        <h1 className="font-display text-3xl mb-4">Piece not found</h1>
+        <h1 className="font-display text-3xl mb-4">{t.piece.notFound}</h1>
         <Link to="/" className="text-muted-foreground hover:text-foreground underline">
-          Back to gallery
+          {t.piece.back}
         </Link>
       </main>
     );
@@ -26,7 +28,7 @@ const PieceDetail = () => {
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
       >
         <ArrowLeft size={16} />
-        Back to gallery
+        {t.piece.back}
       </Link>
 
       {piece.images.length === 2 ? (
@@ -37,7 +39,7 @@ const PieceDetail = () => {
               <div className="rounded-lg overflow-hidden">
                 <img
                   src={img}
-                  alt={i === 0 ? piece.name : `${piece.name} — detail ${i + 1}`}
+                  alt={i === 0 ? piece.name : `${piece.name} — ${t.piece.detail} ${i + 1}`}
                   className="w-full h-80 md:h-[420px] object-cover"
                   loading={i === 0 ? undefined : "lazy"}
                 />
@@ -66,7 +68,7 @@ const PieceDetail = () => {
                   <div className="rounded-lg overflow-hidden">
                     <img
                       src={img}
-                      alt={`${piece.name} — detail ${i + 2}`}
+                      alt={`${piece.name} — ${t.piece.detail} ${i + 2}`}
                       className="w-full h-64 object-cover"
                       loading="lazy"
                     />
@@ -85,15 +87,15 @@ const PieceDetail = () => {
         <div className="flex flex-wrap items-center gap-3 mb-8">
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <BarChart3 size={15} />
-            {(piece.purposes ?? [piece.purpose]).join(" · ")}
+            {(piece.purposes ?? [piece.purpose]).map((p) => t.purposes[p]).join(" · ")}
           </div>
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <Clock size={15} />
             {piece.estimatedTime}
           </div>
-          {piece.techniques.map((t) => (
-            <Badge key={t} variant="outline" className="text-xs font-normal">
-              {t}
+          {piece.techniques.map((tech) => (
+            <Badge key={tech} variant="outline" className="text-xs font-normal">
+              {t.techniques[tech]}
             </Badge>
           ))}
         </div>
@@ -102,7 +104,7 @@ const PieceDetail = () => {
       {/* Story */}
       <ScrollReveal direction="up">
         <section className="mb-12">
-          <h2  className="text-2xl text-foreground mb-4">The Story</h2>
+          <h2  className="text-2xl text-foreground mb-4">{t.piece.story}</h2>
           {piece.story.map((p, i) => (
             <p key={i} className="text-muted-foreground leading-relaxed mb-4 last:mb-0">
               {p}
@@ -114,14 +116,14 @@ const PieceDetail = () => {
       {/* Tutorial intro */}
       <ScrollReveal direction="up">
         <p  className="text-xl md:text-2xl text-foreground mb-10 italic">
-          Looking to create your own version of this piece?
+          {t.piece.makeYourOwn}
         </p>
       </ScrollReveal>
 
       {/* Materials */}
       <ScrollReveal direction="up">
         <section className="mb-12">
-          <h2  className="text-2xl text-foreground mb-4">Materials Needed</h2>
+          <h2  className="text-2xl text-foreground mb-4">{t.piece.materials}</h2>
           <ul className="grid gap-1.5">
             {piece.materials.map((m, i) => (
               <li key={i} className="flex items-start gap-2 text-muted-foreground">
@@ -136,7 +138,7 @@ const PieceDetail = () => {
       {/* Steps */}
       <section className="mb-12">
         <ScrollReveal direction="up">
-          <h2  className="text-2xl text-foreground mb-6">Step-by-Step Instructions</h2>
+          <h2  className="text-2xl text-foreground mb-6">{t.piece.steps}</h2>
         </ScrollReveal>
         <ol className="space-y-8">
           {piece.steps.map((step, i) => (
@@ -169,7 +171,7 @@ const PieceDetail = () => {
                 <div className="rounded-lg overflow-hidden bg-muted">
                   <img
                     src={img}
-                    alt={`${piece.name} — process ${i + 1}`}
+                    alt={`${piece.name} — ${t.piece.process} ${i + 1}`}
                     className="w-full h-72 md:h-96 object-cover"
                     loading="lazy"
                   />

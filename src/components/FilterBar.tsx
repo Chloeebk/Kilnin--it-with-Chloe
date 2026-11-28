@@ -1,5 +1,6 @@
 import type { Technique, Purpose } from "@/data/pieces";
 import { allPurposes } from "@/data/pieces";
+import { useT } from "@/i18n";
 
 interface FilterBarProps {
   selectedTechnique: Technique | null;
@@ -14,6 +15,7 @@ const FilterBar = ({
   onTechniqueChange,
   onPurposeChange,
 }: FilterBarProps) => {
+  const tx = useT();
   const usedTechniques: Technique[] = [
     "Wheel-thrown", "Hand-built", "Slab-building"
   ];
@@ -23,7 +25,7 @@ const FilterBar = ({
       {/* Technique filter */}
       <div>
         <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2">
-          Technique
+          {tx.gallery.technique}
         </p>
         <div className="flex flex-wrap gap-2">
           <button
@@ -34,7 +36,7 @@ const FilterBar = ({
                 : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
             }`}
           >
-            All
+            {tx.gallery.all}
           </button>
           {usedTechniques.map((t) => (
             <button
@@ -46,7 +48,7 @@ const FilterBar = ({
                   : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
               }`}
             >
-              {t}
+              {tx.techniques[t]}
             </button>
           ))}
         </div>
@@ -55,7 +57,7 @@ const FilterBar = ({
       {/* Purpose filter */}
       <div>
         <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2">
-          Purpose
+          {tx.gallery.purpose}
         </p>
         <div className="flex flex-wrap gap-2">
           <button
@@ -66,7 +68,7 @@ const FilterBar = ({
                 : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
             }`}
           >
-            All
+            {tx.gallery.all}
           </button>
           {allPurposes.map((p) => (
             <button
@@ -78,7 +80,7 @@ const FilterBar = ({
                   : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
               }`}
             >
-              {p}
+              {tx.purposes[p]}
             </button>
           ))}
         </div>

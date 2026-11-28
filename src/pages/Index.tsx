@@ -1,5 +1,7 @@
 import { useState, useMemo } from "react";
-import { pieces, type Technique, type Purpose } from "@/data/pieces";
+import type { Technique, Purpose } from "@/data/pieces";
+import { usePieces } from "@/data/usePieces";
+import { useT } from "@/i18n";
 import GalleryCard from "@/components/GalleryCard";
 import FilterBar from "@/components/FilterBar";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -8,6 +10,8 @@ import unusualJugsHero from "@/assets/piece-unusual-jugs-1.png";
 const Index = () => {
   const [technique, setTechnique] = useState<Technique | null>(null);
   const [purpose, setPurpose] = useState<Purpose | null>(null);
+  const pieces = usePieces();
+  const t = useT();
 
   const filtered = useMemo(() => {
     const priority = ["elevated-delights", "fondue-party", "geometric"];
@@ -24,7 +28,7 @@ const Index = () => {
       if (purpose && p.purpose !== purpose && !(p.purposes?.includes(purpose))) return false;
       return true;
     });
-  }, [technique, purpose]);
+  }, [pieces, technique, purpose]);
 
   return (
     <main>
@@ -32,7 +36,7 @@ const Index = () => {
       <section className="relative h-[70vh] min-h-[400px] flex items-center justify-center overflow-hidden">
         <img
           src={unusualJugsHero}
-          alt="Unusual jugs"
+          alt={t.gallery.heroAlt}
           className="absolute inset-0 w-full h-full object-cover"
         />
         {/* Dark overlay */}
@@ -41,12 +45,12 @@ const Index = () => {
         <div className="relative z-10 text-center px-6 max-w-2xl">
           <ScrollReveal direction="up">
             <h1 className="font-display text-4xl md:text-6xl text-background mb-4">
-              The Collection
+              {t.gallery.title}
             </h1>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <p className="text-background/80 text-lg md:text-xl leading-relaxed">
-              Each piece carries a story. Scroll to explore the narratives shaped by fire, earth, and intention.
+              {t.gallery.intro}
             </p>
           </ScrollReveal>
         </div>
@@ -73,7 +77,7 @@ const Index = () => {
 
         {filtered.length === 0 && (
           <p className="mt-16 text-center text-muted-foreground">
-            No pieces match your filters. Try adjusting your selection.
+            {t.gallery.empty}
           </p>
         )}
       </div>

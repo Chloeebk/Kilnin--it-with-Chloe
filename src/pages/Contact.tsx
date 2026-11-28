@@ -6,13 +6,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import ScrollReveal from "@/components/ScrollReveal";
+import { useT, type UiText } from "@/i18n";
 
-const contactSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100),
-  email: z.string().trim().email("Please enter a valid email").max(255),
-  subject: z.string().trim().max(200).optional(),
-  message: z.string().trim().min(1, "Message is required").max(2000),
-});
+const contactSchema = (t: UiText["contact"]) =>
+  z.object({
+    name: z.string().trim().min(1, t.nameRequired).max(100),
+    email: z.string().trim().email(t.emailInvalid).max(255),
+    subject: z.string().trim().max(200).optional(),
+    message: z.string().trim().min(1, t.messageRequired).max(2000),
+  });
 
 const encode = (data: Record<string, string>) =>
   Object.keys(data)
@@ -20,6 +22,7 @@ const encode = (data: Record<string, string>) =>
     .join("&");
 
 const Contact = () => {
+  const t = useT().contact;
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -27,7 +30,7 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const result = contactSchema.safeParse(form);
+    const result = contactSchema(t).safeParse(form);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
       result.error.issues.forEach((issue) => {
@@ -47,9 +50,9 @@ const Contact = () => {
         body: encode(Object.fromEntries(formData.entries()) as Record<string, string>),
       });
       setSubmitted(true);
-      toast.success("Message sent! Chloe will be in touch soon.");
+      toast.success(t.sent);
     } catch {
-      toast.error("Something went wrong sending your message. Please try again.");
+      toast.error(t.failed);
     } finally {
       setSending(false);
     }
@@ -62,12 +65,12 @@ const Contact = () => {
   if (submitted) {
     return (
       <main className="container py-20 max-w-lg text-center">
-        <h1 className="font-display text-3xl text-foreground mb-4">Thank you!</h1>
+        <h1 className="font-display text-3xl text-foreground mb-4">{t.thanksTitle}</h1>
         <p className="text-muted-foreground mb-6">
-          Your message has been sent. Chloe will get back to you as soon as possible.
+          {t.thanks}
         </p>
         <Button variant="outline" onClick={() => { setSubmitted(false); setForm({ name: "", email: "", subject: "", message: "" }); }}>
-          Send another message
+          {t.another}
         </Button>
       </main>
     );
@@ -76,10 +79,9 @@ const Contact = () => {
   return (
     <main className="container py-12 md:py-16 max-w-lg">
       <ScrollReveal direction="up">
-        <h1 className="font-display text-4xl md:text-5xl text-foreground mb-3">Get in Touch</h1>
+        <h1 className="font-display text-4xl md:text-5xl text-foreground mb-3">{t.title}</h1>
         <p className="text-muted-foreground mb-10">
-          Have a question about a project, want to collaborate, or just want to say hello? 
-          I'd love to hear from you.
+          {t.intro}
         </p>
       </ScrollReveal>
 
@@ -101,30 +103,30 @@ const Contact = () => {
           </p>
 
           <div className="space-y-1.5">
-            <Label htmlFor="name">Name *</Label>
+            <Label htmlFor="name">{t.name}</Label>
             <Input id="name" name="name" value={form.name} onChange={update("name")} />
             {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="email">Email *</Label>
+            <Label htmlFor="email">{t.email}</Label>
             <Input id="email" name="email" type="email" value={form.email} onChange={update("email")} />
             {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="subject">Subject (optional)</Label>
+            <Label htmlFor="subject">{t.subject}</Label>
             <Input id="subject" name="subject" value={form.subject} onChange={update("subject")} />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="message">Message *</Label>
+            <Label htmlFor="message">{t.message}</Label>
             <Textarea id="message" name="message" rows={5} value={form.message} onChange={update("message")} />
             {errors.message && <p className="text-xs text-destructive">{errors.message}</p>}
           </div>
 
           <Button type="submit" className="w-full" disabled={sending}>
-            {sending ? "Sending…" : "Send Message"}
+            {sending ? t.sending : t.send}
           </Button>
         </form>
       </ScrollReveal>
